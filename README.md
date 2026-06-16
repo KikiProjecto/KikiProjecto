@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-  Linux & Open-source lover 😹
+  currently i'm the latest
 </div>
 
 <hr>
@@ -33,7 +33,6 @@
       </div>
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
-          <li>Intelligent NFTs (INFTs) : Leveraging AI inference on the 0G Network.</li>
           <li>Autonomous AI Agents : Developing solutions for various domains, including agriculture on Solana.</li>
           <li>Desktop Customization: Enhancing user experience with GNOME extensions.</li>
           <li>Continuously learning and adapting to new tech trends.</li>
@@ -89,7 +88,7 @@
 </p>
 
 <div align="center">
-  <b>and arigatou! for being here 🐈</b>
+  <b>contact me to work together</b>
 </div>
 
 <br>
