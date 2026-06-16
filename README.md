@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-  currently i'm the latest
+  my latest version
 </div>
 
 <hr>
