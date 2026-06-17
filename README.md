@@ -83,8 +83,4 @@
   <a href="https://www.instagram.com/niijuugo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/GQhEzECmwtvAtSUh.png" alt="Instagram" height="40"></a>
 </p>
 
-<div align="center">
-  <b>contact me to work together</b>
-</div>
-
 <br>
