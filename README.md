@@ -29,8 +29,8 @@
       </div>
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
-          <li>Autonomous AI Agents : Developing solutions for various domains, including agriculture on Solana.</li>
-          <li>Desktop Customization: Enhancing user experience with GNOME extensions.</li>
+          <li>Developing solutions for various domains, including agriculture on Solana.</li>
+          <li>Desktop Customization and design user experience on community.</li>
           <li>Continuously learning and adapting to new tech trends.</li>
         </ul>
       </div>
@@ -46,7 +46,7 @@
   <tr>
     <td width="33%" valign="top">
       <div align="center">
-        <h3>💻 Languages</h3>
+        <h3>Languages</h3>
       </div>
       <div align="center">
         <img src="https://skillicons.dev/icons?i=js,ts" alt="JavaScript, TypeScript"/>
