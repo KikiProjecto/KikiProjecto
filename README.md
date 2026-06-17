@@ -4,10 +4,6 @@
   <img src="forReadmeGithu.png" alt="profile banner" width="100%"/>
 </div>
 
-<div align="center">
-  my latest version
-</div>
-
 <hr>
 
 <h2 align="center"><b>About me</b></h2>
