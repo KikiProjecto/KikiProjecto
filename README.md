@@ -49,7 +49,7 @@
         <h3>Languages</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=solidity,js,ts,rust" alt="Solidity, JavaScript, TypeScript, Rust"/>
+        <img src="https://skillicons.dev/icons?i=solidity,php,js,ts,rust" alt="Solidity, PHP, JavaScript, TypeScript, Rust"/>
       </div>
     </td>
     <td width="33%" valign="top">
