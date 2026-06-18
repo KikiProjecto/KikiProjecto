@@ -40,8 +40,7 @@
 
 <hr>
 
-<h2 align="center"><b>Tech Stacks i use</b></h2>
-
+<h2 align="center"><b>Tech Stacks</b></h2>
 <table align="center">
   <tr>
     <td width="33%" valign="top">
