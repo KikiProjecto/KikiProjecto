@@ -65,7 +65,7 @@
         <h3>Tools & Platforms</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=github,neovim,figma,fedora" alt="GitHub, Neovim, Figma, Fedora"/>
+        <img src="https://skillicons.dev/icons?i=github,neovim,figma,fedora" alt="GitHub, Neovim, Figma, redhat"/>
       </div>
     </td>
   </tr>
