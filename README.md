@@ -57,7 +57,7 @@
         <h3>Frameworks & Libraries</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,nodejs," alt="Laravel, Next.js, React, Node.js"/>
+        <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,nodejs" alt="Laravel, Next.js, React, Node.js"/>
       </div>
     </td>
     <td width="33%" valign="top">
