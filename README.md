@@ -29,7 +29,7 @@
       </div>
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
-          <li>Developing solutions for various domains, including agriculture on Solana.</li>
+          <li>Developing effective techsolutions for various public domains.</li>
           <li>Desktop Customization and design user experience on community.</li>
           <li>Continuously learning and adapting to new tech trends.</li>
         </ul>
