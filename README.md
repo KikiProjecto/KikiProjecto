@@ -18,8 +18,7 @@
         <ul style="display: inline-block; text-align: left;">
           <li>Currently working on several Web3 projects.</li>
           <li>Building innovative solutions on blockchain and AI.</li>
-          <li>Experienced in crafting elegant and functional code.</li>
-          <li>Exploring new technologies and contributing to the developer community.</li>
+          <li>Exploring new technologies and contributing.</li>
         </ul>
       </div>
     </td>
@@ -30,7 +29,7 @@
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
           <li>Developing effective techsolutions for various public domains.</li>
-          <li>Desktop Customization and design user experience on community.</li>
+          <li>Desktop Customization and UX Motion designs.</li>
           <li>Continuously learning and adapting to new tech trends.</li>
         </ul>
       </div>
@@ -79,7 +78,7 @@
   <a href="https://github.com/KikiProjecto"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/JUCeJRraWGaVqCzi.png" alt="GitHub" height="40"></a>
   <a href="https://x.com/kikiprojecto"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/TPsAlFfryyDMcXGz.png" alt="X" height="40"></a>
   <a href="mailto:kikiweb3projecto@gmail.com"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/fVEMUTfGRJxjgXdt.png" alt="Gmail" height="40"></a>
-  <a href="https://www.instagram.com/niijuugo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/GQhEzECmwtvAtSUh.png" alt="Instagram" height="40"></a>
+  <a href="https://www.instagram.com/"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/GQhEzECmwtvAtSUh.png" alt="Instagram" height="40"></a>
 </p>
 
 <br>
