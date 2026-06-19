@@ -28,9 +28,9 @@
       </div>
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
-          <li>Developing effective solutions.</li>
+          <li>Developing effective solutions for various public layers.</li>
           <li>Desktop Customization and UX Motion designs.</li>
-          <li>Willing to contribute more.</li>
+          <li>Willing to contribute more with my skills.</li>
         </ul>
       </div>
     </td>
