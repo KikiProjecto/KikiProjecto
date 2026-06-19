@@ -28,7 +28,7 @@
       </div>
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
-          <li>Developing effective techsolutions for various public domains.</li>
+          <li>Developing effective solutions.</li>
           <li>Desktop Customization and UX Motion designs.</li>
           <li>Continuously learning and adapting to new tech trends.</li>
         </ul>
