@@ -30,7 +30,7 @@
         <ul style="display: inline-block; text-align: left;">
           <li>Developing effective solutions.</li>
           <li>Desktop Customization and UX Motion designs.</li>
-          <li>Continuously learning and adapting to new tech trends.</li>
+          <li>Willing to contribute more.</li>
         </ul>
       </div>
     </td>
