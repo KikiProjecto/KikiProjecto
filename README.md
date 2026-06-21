@@ -1,6 +1,6 @@
 
 <div align="center">
-  <img src="/img/forReadmeGithu.png" alt="profile banner" width="100%"/>
+  <img src="/img/forReadmeGithu.gif" alt="profile banner" width="100%"/>
 </div>
 
 <hr>
