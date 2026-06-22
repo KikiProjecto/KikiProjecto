@@ -59,10 +59,10 @@
     </td>
     <td width="33%" valign="top">
       <div align="center">
-        <h3>Tools & Platforms</h3>
+        <h3>Tools</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=git,neovim,figma" alt="Git, Neovim, Figma"/>
+        <img src="https://skillicons.dev/icons?i=git,framer,neovim,figma" alt="Git, Framer, Neovim, Figma"/>
       </div>
     </td>
   </tr>
