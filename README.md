@@ -57,6 +57,11 @@
         <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,svelte,nodejs" alt="Laravel, Next.js, React, Svelte, Node.js"/>
       </div>
     </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
     <td width="30%" valign="top">
       <div align="center">
         <h3>DevOps & Tools</h3>
