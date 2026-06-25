@@ -41,7 +41,7 @@
 <h2 align="center"><b>Tech Stacks</b></h2>
 <table align="center">
   <tr>
-    <td width="100%" valign="top">
+    <td width="50%" valign="top">
       <div align="center">
         <h3>Languages</h3>
       </div>
@@ -49,7 +49,7 @@
         <img src="https://skillicons.dev/icons?i=solidity,php,js,ts,go" alt="Solidity, PHP, JavaScript, TypeScript, Go"/>
       </div>
     </td>
-    <td width="100%" valign="top">
+    <td width="50%" valign="top">
       <div align="center">
         <h3>Frameworks & Libraries</h3>
       </div>
@@ -59,7 +59,7 @@
     </td>
   </tr>
   <tr>
-    <td width="100%" valign="top">
+    <td width="50%" valign="top">
       <div align="center">
         <h3>DevOps & Tools</h3>
       </div>
@@ -67,7 +67,7 @@
         <img src="https://skillicons.dev/icons?i=git,docker,githubactions,postman,neovim,figma" alt="Git, Docker, GitHub Actions, Postman, Neovim, Figma"/>
       </div>
     </td>
-    <td width="100%" valign="top">
+    <td width="50%" valign="top">
       <div align="center">
         <h3>Databases</h3>
       </div>
