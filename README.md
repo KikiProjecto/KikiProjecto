@@ -46,7 +46,7 @@
         <h3>Languages</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=solidity,php,js,ts,go" alt="Solidity, PHP, JavaScript, TypeScript, Go"/>
+        <img src="https://skillicons.dev/icons?i=solidity,php,js,py,ts,go" alt="Solidity, PHP, JavaScript, Python, TypeScript, Go"/>
       </div>
     </td>
     <td width="50%" valign="top">
