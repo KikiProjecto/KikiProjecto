@@ -58,8 +58,6 @@
       </div>
     </td>
   </tr>
-</table>
-<table align="center">
   <tr>
     <td width="50%" valign="top">
       <div align="center">
