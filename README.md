@@ -59,7 +59,15 @@
     </td>
     <td width="30%" valign="top">
       <div align="center">
-        <h3>Tools</h3>
+        <h3>DevOps & Tools</h3>
+      </div>
+      <div align="center">
+        <img src="https://skillicons.dev/icons?i=git,obsidian,neovim,figma" alt="Git, Obsidian, Neovim, Figma"/>
+      </div>
+    </td>
+    <td width="30%" valign="top">
+      <div align="center">
+        <h3>Databases</h3>
       </div>
       <div align="center">
         <img src="https://skillicons.dev/icons?i=git,obsidian,neovim,figma" alt="Git, Obsidian, Neovim, Figma"/>
