@@ -5,7 +5,7 @@
 
 <hr>
 
-<h2 align="center"><b>About me</b></h2>
+<h2 align="center"><b>About me {¬_¬”}</b></h2>
 
 <table align="center">
   <tr>
@@ -80,7 +80,7 @@
 
 <hr>
 
-<h2 align="center"><b>Connect with me!</b></h2>
+<h2 align="center"><b>Connect w/ me (乛-乛)</b></h2>
 <div align="center" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
   <a href="https://www.linkedin.com">
     <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/RGqHXgXHBjbwDSvx.png" 
