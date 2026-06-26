@@ -72,7 +72,7 @@
         <h3>DevOps & Tools</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=git,docker,githubactions,postman,neovim,figma" alt="Git, Docker, GitHub Actions, Postman, Neovim, Figma"/>
+        <img src="https://skillicons.dev/icons?i=git,docker,kubernetes,postman,neovim,figma" alt="Git, Docker, Kubernetes, Postman, Neovim, Figma"/>
       </div>
     </td> 
   </tr>
@@ -85,22 +85,22 @@
   <a href="https://www.linkedin.com">
     <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/RGqHXgXHBjbwDSvx.png" 
          alt="LinkedIn" 
-         width="65">
+         width="55">
   </a>
   <a href="https://github.com/KikiProjecto">
     <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/JUCeJRraWGaVqCzi.png" 
          alt="GitHub" 
-         width="65">
+         width="55">
   </a>
   <a href="https://x.com/kikiprojecto">
     <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/TPsAlFfryyDMcXGz.png" 
          alt="X" 
-         width="65">
+         width="55">
   </a>
   <a href="https://www.instagram.com/niijuugo">
     <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585834650/GQhEzECmwtvAtSUh.png" 
          alt="Instagram" 
-         width="65">
+         width="55">
   </a>
 </div>
 <br>
