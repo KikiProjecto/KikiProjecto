@@ -51,7 +51,7 @@
     </td>
     <td width="50%" valign="top">
       <div align="center">
-        <h3>Frameworks & Libraries</h3>
+        <h3>FWs & Libs</h3>
       </div>
       <div align="center">
         <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,svelte,nodejs" alt="Laravel, Next.js, React, Svelte, Node.js"/>
