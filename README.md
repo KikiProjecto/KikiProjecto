@@ -72,7 +72,7 @@
         <h3>DevOps & Tools</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=git,docker,kubernetes,postman,neovim,figma" alt="Git, Docker, Kubernetes, Postman, Neovim, Figma"/>
+        <img src="https://skillicons.dev/icons?i=git,docker,obsidian,kubernetes,neovim,figma" alt="Git, Docker, Obsidian, Kubernetes, Neovim, Figma"/>
       </div>
     </td> 
   </tr>
