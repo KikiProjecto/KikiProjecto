@@ -15,7 +15,7 @@
       </div>
       <div align="center">
         <ul style="display: inline-block; text-align: left;">
-          <li>Currently working on several Web3 projects.</li>
+          <li>Currently working on my several Web3 projects.</li>
           <li>Building innovative solutions on blockchain and AI.</li>
           <li>Exploring new technologies and contributing.</li>
         </ul>
