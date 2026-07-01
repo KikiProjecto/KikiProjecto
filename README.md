@@ -54,7 +54,7 @@
         <h3>FWs & Libs</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,svelte,buffalo"/>
+        <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,svelte,truffle"/>
       </div>
     </td>
   </tr>
