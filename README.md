@@ -54,7 +54,7 @@
         <h3>FWs & Libs</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=laravel,gin,react,svelte,django" alt="Laravel, Gin, React, Svelte, Django"/>
+        <img src="https://skillicons.dev/icons?i=laravel,nextjs,react,svelte,gin"/>
       </div>
     </td>
   </tr>
@@ -64,7 +64,7 @@
         <h3>Databases</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis" alt="PostgreSQL, MySQL, MongoDB, Redis"/>
+        <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis,sqlite" alt="PostgreSQL, MySQL, MongoDB, Redis, SQLite"/>
       </div>
     </td>
     <td width="50%" valign="top">
