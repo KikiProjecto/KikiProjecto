@@ -64,7 +64,7 @@
         <h3>Databases</h3>
       </div>
       <div align="center">
-        <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis,dbeaver" alt="PostgreSQL, MySQL, MongoDB, Redis, Dbeaver"/>
+        <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis,swagger" alt="PostgreSQL, MySQL, MongoDB, Redis, Swagger"/>
       </div>
     </td>
     <td width="50%" valign="top">
