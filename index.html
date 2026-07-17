@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260717-01-2f85f83"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kikiprojecto's </title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --space: #0f0f12;
+      --panel: #1a1a24;
+      --ink: #050507;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --green: #22c55e;
+      --gold: #facc15;
+      --muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      width: 100%;
+      color: #f8fafc;
+      font-family: "JetBrains Mono", monospace;
+      overflow-x: hidden;
+      image-rendering: pixelated;
+    }
+    button, input, textarea { font: inherit; }
+    button, input, textarea { border-radius: 0 !important; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .page-shell {
+      width: 100%;
+      min-height: 100%;
+      background:
+        linear-gradient(rgba(56,189,248,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.025) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .section-block {
+      padding: 72px 24px;
+      border-bottom: 5px solid var(--ink);
+      scroll-margin-top: 20px;
+      position: relative;
+    }
+    .content-width { width: 100%; max-width: 1180px; margin: 0 auto; }
+    .section-kicker {
+      display: inline-block;
+      border: 2px solid currentColor;
+      padding: 7px 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .section-heading {
+      margin: 16px 0 12px;
+      line-height: 1;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 var(--ink);
+    }
+    .section-intro { max-width: 760px; margin: 0 0 38px; line-height: 1.75; }
+
+    .rpg-screen {
+      display: grid;
+      grid-template-columns: minmax(260px,.72fr) 1.35fr;
+      gap: 30px;
+      padding: 28px;
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+    .avatar-panel {
+      border: 4px solid var(--ink);
+      padding: 20px;
+      background:
+        linear-gradient(45deg,rgba(56,189,248,.08) 25%,transparent 25% 75%,rgba(56,189,248,.08) 75%),
+        #111118;
+      background-size: 20px 20px;
+    }
+    .pixel-avatar {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 10px auto 24px;
+      filter: drop-shadow(8px 8px 0 #000);
+    }
+    .avatar-icon-image { width: 100%; height: 100%; object-fit: contain; }
+    .level-label {
+      display: block;
+      border: 3px solid var(--ink);
+      padding: 12px 12px;
+      text-align: center;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .stats-panel { padding: 10px 4px; }
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #4b5563;
+    }
+    .status-live { display: flex; align-items: center; gap: 8px; }
+    .status-dot {
+      width: 10px; height: 10px;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: statusPulse 1.8s steps(2) infinite;
+    }
+    .stat-row { margin-top: 28px; }
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .stat-track {
+      height: 28px;
+      padding: 4px;
+      border: 4px solid var(--ink);
+      background: #09090d;
+      box-shadow: inset 3px 3px 0 rgba(0,0,0,.8);
+    }
+    .stat-fill {
+      height: 100%;
+      transform-origin: left;
+      animation: charge 1.1s steps(10) both;
+      background-size: 16px 16px;
+      background-image: linear-gradient(90deg,rgba(255,255,255,.12) 50%,transparent 50%);
+    }
+
+    .portfolio-grid { display: flex; gap: 25px; width: max-content; animation: stageMarquee 34s linear infinite; }
+.portfolio-viewport { width: 100%; overflow: hidden; padding: 0 0 14px; }
+.portfolio-grid .project-card { flex: 0 0 calc((100vw - 50px) / 3); max-width: 376px; }
+@keyframes stageMarquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 12.5px)); } }
+.portfolio-viewport:hover .portfolio-grid, .portfolio-viewport:focus-within .portfolio-grid { animation-play-state: paused; }
+    .project-card {
+      border: 2px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+      transition: transform .18s steps(3), box-shadow .18s steps(3);
+    }
+    .project-card:hover, .project-card:focus-within {
+      transform: translateY(-7px) rotate(-.4deg);
+      box-shadow: 12px 15px 0 var(--ink);
+    }
+    .project-preview {
+      height: 220px;
+      padding: 18px;
+      border-bottom: 4px solid var(--ink);
+      overflow: hidden;
+    }
+    .mock-window {
+      height: 100%;
+      border: 3px solid var(--ink);
+      background: #181824;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .mock-topbar {
+      height: 25px;
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 8px;
+    }
+    .mock-dot { width: 7px; height: 7px; background: var(--gold); }
+    .mock-body { display: grid; height: calc(100% - 25px); gap: 8px; padding: 10px; }
+    .mock-sidebar { background: #262636; border: 2px solid var(--ink); }
+    .mock-panel { background: #232334; border: 2px solid var(--ink); padding: 7px; }
+    .mock-line { height: 8px; margin-bottom: 7px; background: #475569; }
+    .mock-line.short { width: 55%; }
+    .mock-line.accent { background: var(--blue); }
+    .mock-tile { border: 2px solid var(--ink); background: #2d2d40; }
+    .preview-one .mock-body { grid-template-columns: .45fr 1fr; }
+    .preview-two .mock-body { grid-template-columns: repeat(2,1fr); }
+    .preview-three .mock-body { grid-template-columns: 1fr .5fr; }
+    .preview-two .mock-tile:nth-child(2) { background: var(--purple); }
+    .preview-three .mock-sidebar { background: #14532d; }
+    .project-copy { padding: 20px; }
+    .stage-number, .game-badge {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .stage-number { margin-bottom: 14px; padding: 5px 8px; }
+    .project-title { margin: 0 0 10px; text-transform: uppercase; }
+    .project-description { min-height: 70px; margin: 0; line-height: 1.55; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .game-badge { padding: 5px 8px; font-size: 12px; font-weight: 800; }
+
+    .stack-field {
+      position: relative;
+      min-height: 610px;
+      overflow: hidden;
+      border: 5px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--ink);
+      background-color: #0a0a12;
+      background-image:
+        linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);
+      background-size: 42px 42px;
+      isolation: isolate;
+    }
+    .stack-field::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%,rgba(168,85,247,.18),transparent 34%);
+      pointer-events: none;
+    }
+    .stack-scan {
+      position: absolute;
+      z-index: 1;
+      left: 0; right: 0;
+      height: 3px;
+      background: rgba(56,189,248,.55);
+      box-shadow: 0 0 18px var(--blue);
+      animation: scan 7s linear infinite;
+    }
+    .stack-corner {
+      position: absolute;
+      z-index: 2;
+      width: 48px; height: 48px;
+      border-color: var(--blue);
+      filter: drop-shadow(0 0 6px var(--blue));
+    }
+    .corner-tl { top: 18px; left: 18px; border-top: 4px solid; border-left: 4px solid; }
+    .corner-tr { top: 18px; right: 18px; border-top: 4px solid; border-right: 4px solid; }
+    .corner-bl { bottom: 18px; left: 18px; border-bottom: 4px solid; border-left: 4px solid; }
+    .corner-br { bottom: 18px; right: 18px; border-bottom: 4px solid; border-right: 4px solid; }
+    .field-status {
+      position: absolute;
+      left: 28px; bottom: 27px;
+      z-index: 4;
+      padding: 7px 10px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .stack-core {
+      position: absolute;
+      z-index: 1;
+      left: 50%; top: 49%;
+      width: 150px; height: 150px;
+      transform: translate(-50%,-50%) rotate(45deg);
+      border: 3px dashed rgba(168,85,247,.5);
+      box-shadow: 0 0 45px rgba(168,85,247,.25);
+      animation: coreSpin 22s linear infinite;
+    }
+    .tech-node {
+      --x: 0px;
+      --y: 0px;
+      --glow: var(--blue);
+      position: absolute;
+      z-index: var(--depth,3);
+      transform: translate3d(var(--x),var(--y),0);
+      transition: transform .25s ease, filter .25s ease;
+    }
+    .tech-float {
+      min-width: 100px;
+      min-height: 100px;
+      padding: 13px 12px 10px;
+      border: 4px solid var(--ink);
+      background: #181824;
+      color: #fff;
+      box-shadow: 7px 7px 0 var(--ink), 0 0 22px color-mix(in srgb,var(--glow) 50%,transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: hoverFloat var(--speed,5s) ease-in-out infinite alternate;
+    }
+    .tech-node:hover, .tech-node:focus-within {
+      z-index: 20;
+      transform: translate3d(var(--x),calc(var(--y) - 8px),0) scale(1.08);
+      filter: brightness(1.16);
+    }
+    .tech-node:hover .tech-float, .tech-node:focus-within .tech-float {
+      box-shadow: 10px 12px 0 var(--ink), 0 0 42px var(--glow);
+    }
+    .tech-node button {
+      appearance: none;
+      cursor: default;
+      width: 100%;
+    }
+    .tech-mark {
+      width: 52px; height: 52px;
+      display: grid;
+      place-items: center;
+      color: var(--glow);
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+      text-shadow: 0 0 13px var(--glow);
+    }
+    .tech-name { text-transform: uppercase; text-align: center; font-size: 11px; font-weight: 800; }
+    .tech-react { left: 7%; top: 12%; --glow:#38bdf8; --speed:5.2s; --depth:5; }
+    .tech-ts { left: 38%; top: 8%; --glow:#3b82f6; --speed:4.4s; --depth:3; }
+    .tech-js { right: 8%; top: 14%; --glow:#facc15; --speed:5.8s; --depth:6; }
+    .tech-vue { left: 18%; top: 42%; --glow:#22c55e; --speed:4.8s; --depth:4; }
+    .tech-figma { right: 20%; top: 39%; --glow:#fb7185; --speed:5.4s; --depth:7; }
+    .tech-tailwind { left: 5%; bottom: 10%; --glow:#22d3ee; --speed:6.1s; --depth:3; }
+    .tech-nodejs { left: 43%; bottom: 8%; --glow:#84cc16; --speed:4.6s; --depth:6; }
+    .tech-svelte { right: 5%; bottom: 10%; --glow:#f97316; --speed:5.7s; --depth:4; }
+    .tech-git { left: 48%; top: 37%; --glow:#f97316; --speed:4.1s; --depth:8; }
+    .size-lg .tech-float { min-width: 142px; min-height: 142px; }
+    .size-lg .tech-mark { width: 66px; height: 66px; font-size: 45px; }
+    .size-sm .tech-float { min-width: 84px; min-height: 84px; padding: 9px; }
+    .size-sm .tech-mark { width: 39px; height: 39px; font-size: 27px; }
+
+    .terminal-window {
+      border: 5px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--ink);
+      overflow: hidden;
+    }
+    .terminal-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 20px;
+      border-bottom: 4px solid var(--ink);
+    }
+    .terminal-lights { display: flex; gap: 8px; }
+    .terminal-light { width: 12px; height: 12px; border: 2px solid var(--ink); }
+    .terminal-body { padding: 30px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .field-group { display: flex; flex-direction: column; gap: 9px; }
+    .field-group.full { grid-column: 1/-1; }
+    .command-label::before { content: ">"; margin-right: 9px; color: var(--green); }
+    .terminal-input {
+      width: 100%;
+      border: 3px solid var(--ink);
+      padding: 14px 15px;
+      color: #e5e7eb;
+      background: #0a0a0f;
+      box-shadow: inset 4px 4px 0 #030305;
+    }
+    .terminal-input::placeholder { color: #777785; }
+    textarea.terminal-input { min-height: 150px; resize: vertical; }
+    .form-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .arcade-btn {
+      min-height: 58px;
+      border: 4px solid var(--ink);
+      padding: 14px 24px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 7px 7px 0 var(--ink);
+      transition: transform .12s steps(2),box-shadow .12s steps(2),filter .2s;
+    }
+    .arcade-btn:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 var(--ink); filter: brightness(1.1); }
+    .arcade-btn:active { transform: translate(5px,5px); box-shadow: 2px 2px 0 var(--ink); }
+    .form-message { display: none; margin: 0; }
+    .form-message.show { display: block; }
+
+    .site-footer { padding: 22px 24px; border-top: 1px solid rgba(255,255,255,.08); }
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @keyframes charge { from { transform: scaleX(0); } }
+    @keyframes statusPulse { 50% { opacity: .35; } }
+    @keyframes hoverFloat {
+      from { transform: translateY(-5px) rotate(-1deg); }
+      to { transform: translateY(8px) rotate(1deg); }
+    }
+    @keyframes scan { from { top: -4px; } to { top: 100%; } }
+    @keyframes coreSpin { to { transform: translate(-50%,-50%) rotate(405deg); } }
+
+    @media (max-width: 860px) {
+      .rpg-screen { grid-template-columns: 1fr; }
+      .portfolio-grid { display: flex; }
+      .portfolio-grid .project-card { flex-basis: min(78vw, 340px); }
+      .project-description { min-height: auto; }
+      .stack-field { min-height: 720px; }
+      .tech-react { left: 5%; top: 8%; }
+      .tech-ts { left: 43%; top: 7%; }
+      .tech-js { right: 4%; top: 27%; }
+      .tech-vue { left: 5%; top: 34%; }
+      .tech-git { left: 42%; top: 37%; }
+      .tech-figma { right: 5%; top: 51%; }
+      .tech-tailwind { left: 5%; bottom: 9%; }
+      .tech-nodejs { left: 39%; bottom: 8%; }
+      .tech-svelte { right: 4%; bottom: 8%; }
+    }
+
+    @media (max-width: 620px) {
+      .section-block { padding: 64px 16px; }
+      .rpg-screen, .terminal-body { padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-group.full { grid-column: auto; }
+      .form-bottom .arcade-btn { width: 100%; }
+      .stack-field { min-height: 790px; box-shadow: 7px 7px 0 var(--ink); }
+      .stack-core { width: 110px; height: 110px; top: 47%; }
+      .tech-float { min-width: 88px; min-height: 88px; }
+      .size-lg .tech-float { min-width: 108px; min-height: 108px; }
+      .tech-react { left: 3%; top: 7%; }
+      .tech-ts { left: auto; right: 4%; top: 8%; }
+      .tech-vue { left: 5%; top: 28%; }
+      .tech-js { right: 3%; top: 27%; }
+      .tech-git { left: 35%; top: 43%; }
+      .tech-tailwind { left: 3%; bottom: 25%; }
+      .tech-figma { right: 3%; top: 59%; }
+      .tech-nodejs { left: 7%; bottom: 5%; }
+      .tech-svelte { right: 5%; bottom: 5%; }
+      .field-status { left: 20px; bottom: 46%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <script src="/_sdk/e3937a0574eb2d69.data_sdk.js" type="text/javascript" integrity="sha512-xbp/ACqEQy1aDxYMtXTrR3y5MUbzxuggRR/9sD48Gl4VhLMMCiAHsxMaFV6DTdeBpR6ymF+t2zhPKYkWM3+Jfw=="></script>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root" style="background: rgb(15, 15, 18);">
+  <div class="page-shell">
+   <main>
+    <section id="about" data-template-id="about-section" class="canva-section section-block" aria-labelledby="about-heading" style="background: rgb(19, 19, 26);">
+     <div class="content-width">
+      <p data-template-id="about-kicker" class="canva-tag section-kicker" style="background: rgb(26, 26, 36); color: rgb(168, 85, 247); font-weight: 800; font-style: normal; font-size: 12px;">chara profile</p>
+      <h1 id="about-heading" data-template-id="about-heading" class="canva-text section-heading" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 43px;">about me</h1>
+      <p data-template-id="about-intro" class="canva-text section-intro" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 16px;">KikiProjecto combines developer logic with designer instinct, building expressive digital worlds where sharp interfaces, playful motion, and resilient code share the same screen.</p>
+      <div data-template-id="rpg-screen" class="canva-panel rpg-screen" style="background: rgb(26, 26, 36);">
+       <article class="avatar-panel">
+        <div class="pixel-avatar" width="500%">
+         <img src="/home/kiki/Downloads/newicon.png" alt="myicon">
+        </div><strong data-template-id="avatar-level" class="canva-tag level-label" style="background: rgb(168, 85, 247); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 15px;">LVL. 99 DEV DESIGNER</strong>
+       </article>
+       <article class="stats-panel">
+        <div class="stats-header">
+         <h2 data-template-id="stats-title" class="canva-text" style="color: rgb(56, 189, 248); font-weight: 800; font-style: normal; font-size: 21px;">// SKILL MASTERY</h2><span class="status-live"> <span class="status-dot" aria-hidden="true"></span> <span data-template-id="status-ready" class="canva-text" style="color: rgb(34, 197, 94); font-weight: 800; font-style: normal; font-size: 12px;">READY</span> </span>
+        </div>
+        <div class="stat-row">
+         <div class="stat-label">
+          <span data-template-id="stat-ui-label" class="canva-text" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 16px;">UI/UX DESIGN</span> <span data-template-id="stat-ui-value" class="canva-text" style="color: rgb(168, 85, 247); font-weight: 800; font-style: normal; font-size: 16px;">85%</span>
+         </div>
+         <div class="stat-track" role="progressbar" aria-label="UI and UX design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+          <div data-template-id="stat-ui-fill" class="canva-progress stat-fill" style="width: 85%; background: rgb(168, 85, 247);"></div>
+         </div>
+        </div>
+        <div class="stat-row">
+         <div class="stat-label">
+          <span data-template-id="stat-dev-label" class="canva-text" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 16px;">FRONTEND DEV</span> <span data-template-id="stat-dev-value" class="canva-text" style="color: rgb(56, 189, 248); font-weight: 800; font-style: normal; font-size: 16px;">95%</span>
+         </div>
+         <div class="stat-track" role="progressbar" aria-label="Frontend development" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
+          <div data-template-id="stat-dev-fill" class="canva-progress stat-fill" style="width: 95%; background: rgb(56, 189, 248);"></div>
+         </div>
+        </div>
+        <div class="stat-row">
+         <div class="stat-label">
+          <span data-template-id="stat-code-label" class="canva-text" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 16px;">design &amp; motion</span> <span data-template-id="stat-code-value" class="canva-text" style="color: rgb(250, 204, 21); font-weight: 800; font-style: normal; font-size: 16px;">70%</span>
+         </div>
+         <div class="stat-track" role="progressbar" aria-label="Creative coding" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+          <div data-template-id="stat-code-fill" class="canva-progress stat-fill" style="width: 70%; background: rgb(250, 204, 21);"></div>
+         </div>
+        </div>
+       </article>
+      </div>
+     </div>
+    </section>
+    <section id="work" data-template-id="portfolio-section" class="canva-section section-block" aria-labelledby="portfolio-heading" style="background: rgb(15, 15, 18);">
+     <div class="content-width">
+      <p data-template-id="portfolio-kicker" class="canva-tag section-kicker" style="background: rgb(26, 26, 36); color: rgb(56, 189, 248); font-weight: 800; font-style: normal; font-size: 12px;">WORLD MAP // STAGES</p>
+      <h2 id="portfolio-heading" data-template-id="portfolio-heading" class="canva-text section-heading" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 43px;">SELECT STAGE</h2>
+      <p data-template-id="portfolio-intro" class="canva-text section-intro" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 16px;">Scan the world map to inspect interface systems, creative tools, and playful digital products built for ambitious quests.</p>
+      <div class="portfolio-viewport" aria-label="Scrolling portfolio stage selector">
+       <div class="portfolio-grid">
+        <article data-template-id="project-one-card" class="canva-card project-card" style="background: rgb(26, 26, 36);">
+         <div data-template-id="project-one-preview" class="canva-panel project-preview preview-one" aria-label="Interface preview for Orbit Operations" style="background: linear-gradient(135deg, rgb(12, 74, 110), rgb(17, 24, 39));">
+          <div class="mock-window">
+           <div class="mock-topbar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+           </div>
+           <div class="mock-body">
+            <div class="mock-sidebar"></div>
+            <div class="mock-panel">
+             <div class="mock-line accent"></div>
+             <div class="mock-line"></div>
+             <div class="mock-line short"></div>
+             <div class="mock-line"></div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="project-copy">
+          <span data-template-id="project-one-stage" class="canva-tag stage-number" style="background: rgb(56, 189, 248); color: rgb(5, 5, 7); font-weight: 800; font-style: normal; font-size: 16px;">STAGE 01</span>
+          <h3 data-template-id="project-one-title" class="canva-text project-title" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 20px;">ORBIT OPERATIONS</h3>
+          <p data-template-id="project-one-description" class="canva-text project-description" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 14px;">A mission-control dashboard that turns complex team data into a fast, readable command centre.</p>
+          <div class="badges">
+           <span data-template-id="project-one-tag-a" class="canva-tag game-badge" style="background: rgb(56, 189, 248); color: rgb(5, 5, 7); font-weight: 400; font-style: normal; font-size: 16px;">[REACT]</span> <span data-template-id="project-one-tag-b" class="canva-tag game-badge" style="background: rgb(168, 85, 247); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">[FIGMA]</span>
+          </div>
+         </div>
+        </article>
+        <article data-template-id="project-two-card" class="canva-card project-card" style="background: rgb(26, 26, 36);">
+         <div data-template-id="project-two-preview" class="canva-panel project-preview preview-two" aria-label="Interface preview for Combo Studio" style="background: linear-gradient(135deg, rgb(88, 28, 135), rgb(17, 24, 39));">
+          <div class="mock-window">
+           <div class="mock-topbar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+           </div>
+           <div class="mock-body">
+            <div class="mock-tile"></div>
+            <div class="mock-tile"></div>
+            <div class="mock-tile"></div>
+            <div class="mock-tile"></div>
+           </div>
+          </div>
+         </div>
+         <div class="project-copy">
+          <span data-template-id="project-two-stage" class="canva-tag stage-number" style="background: rgb(168, 85, 247); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 16px;">STAGE 02</span>
+          <h3 data-template-id="project-two-title" class="canva-text project-title" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 20px;">COMBO STUDIO</h3>
+          <p data-template-id="project-two-description" class="canva-text project-description" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 14px;">A modular campaign builder with tactile controls, reusable design tokens, and combo-based workflows.</p>
+          <div class="badges">
+           <span data-template-id="project-two-tag-a" class="canva-tag game-badge" style="background: rgb(34, 197, 94); color: rgb(5, 5, 7); font-weight: 400; font-style: normal; font-size: 16px;">[VUE]</span> <span data-template-id="project-two-tag-b" class="canva-tag game-badge" style="background: rgb(250, 204, 21); color: rgb(5, 5, 7); font-weight: 400; font-style: normal; font-size: 16px;">[MOTION]</span>
+          </div>
+         </div>
+        </article>
+        <article data-template-id="project-three-card" class="canva-card project-card" style="background: rgb(26, 26, 36);">
+         <div data-template-id="project-three-preview" class="canva-panel project-preview preview-three" aria-label="Interface preview for Green Quest" style="background: linear-gradient(135deg, rgb(20, 83, 45), rgb(17, 24, 39));">
+          <div class="mock-window">
+           <div class="mock-topbar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+           </div>
+           <div class="mock-body">
+            <div class="mock-panel">
+             <div class="mock-line accent"></div>
+             <div class="mock-line"></div>
+             <div class="mock-line"></div>
+             <div class="mock-line short"></div>
+            </div>
+            <div class="mock-sidebar"></div>
+           </div>
+          </div>
+         </div>
+         <div class="project-copy">
+          <span data-template-id="project-three-stage" class="canva-tag stage-number" style="background: rgb(34, 197, 94); color: rgb(5, 5, 7); font-weight: 800; font-style: normal; font-size: 16px;">STAGE 03</span>
+          <h3 data-template-id="project-three-title" class="canva-text project-title" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 20px;">GREEN QUEST</h3>
+          <p data-template-id="project-three-description" class="canva-text project-description" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 14px;">A goal-tracking experience that transforms sustainable habits into cooperative daily quests.</p>
+          <div class="badges">
+           <span data-template-id="project-three-tag-a" class="canva-tag game-badge" style="background: rgb(249, 115, 22); color: rgb(5, 5, 7); font-weight: 400; font-style: normal; font-size: 16px;">[SVELTE]</span> <span data-template-id="project-three-tag-b" class="canva-tag game-badge" style="background: rgb(56, 189, 248); color: rgb(5, 5, 7); font-weight: 400; font-style: normal; font-size: 16px;">[UX]</span>
+          </div>
+         </div>
+        </article>
+        <article class="canva-card project-card" aria-hidden="true">
+         <div class="canva-panel project-preview preview-one">
+          <div class="mock-window">
+           <div class="mock-topbar">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+           </div>
+           <div class="mock-body">
+            <div class="mock-sidebar"></div>
+            <div class="mock-panel">
+             <div class="mock-line accent"></div>
+             <div class="mock-line"></div>
+             <div class="mock-line short"></div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="project-copy">
+          <span class="stage-number">STAGE 04</span>
+          <h3 class="project-title">PIXEL FORGE</h3>
+          <p class="project-description">A playful toolkit for crafting bold interfaces, modular systems, and game-ready design assets.</p>
+          <div class="badges">
+           <span class="game-badge">[UI]</span><span class="game-badge">[CODE]</span>
+          </div>
+         </div>
+        </article>
+        <article class="canva-card project-card" aria-hidden="true">
+         <div class="canva-panel project-preview preview-two">
+          <div class="mock-window">
+           <div class="mock-topbar">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+           </div>
+           <div class="mock-body">
+            <div class="mock-tile"></div>
+            <div class="mock-tile"></div>
+            <div class="mock-tile"></div>
+            <div class="mock-tile"></div>
+           </div>
+          </div>
+         </div>
+         <div class="project-copy">
+          <span class="stage-number">STAGE 05</span>
+          <h3 class="project-title">NEON LAB</h3>
+          <p class="project-description">An experimental playground for motion, colour, and interactive prototypes that feel alive.</p>
+          <div class="badges">
+           <span class="game-badge">[MOTION]</span><span class="game-badge">[PROTOTYPE]</span>
+          </div>
+         </div>
+        </article>
+        <article class="canva-card project-card" aria-hidden="true">
+         <div class="canva-panel project-preview preview-three">
+          <div class="mock-window">
+           <div class="mock-topbar">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+           </div>
+           <div class="mock-body">
+            <div class="mock-panel">
+             <div class="mock-line accent"></div>
+             <div class="mock-line"></div>
+             <div class="mock-line short"></div>
+            </div>
+            <div class="mock-sidebar"></div>
+           </div>
+          </div>
+         </div>
+         <div class="project-copy">
+          <span class="stage-number">STAGE 06</span>
+          <h3 class="project-title">QUEST BOARD</h3>
+          <p class="project-description">A collaborative planning board that turns ambitious ideas into clear, playable missions.</p>
+          <div class="badges">
+           <span class="game-badge">[REACT]</span><span class="game-badge">[UX]</span>
+          </div>
+         </div>
+        </article>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="tech-stacks" data-template-id="tech-section" class="canva-section section-block" aria-labelledby="tech-heading" style="background: rgb(21, 21, 30);">
+     <div class="content-width">
+      <p data-template-id="tech-kicker" class="canva-tag section-kicker" style="background: rgb(26, 26, 36); color: rgb(250, 204, 21); font-weight: 800; font-style: normal; font-size: 12px;">LOADOUT SCANNER // ONLINE</p>
+      <h2 id="tech-heading" data-template-id="tech-heading" class="canva-text section-heading" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 43px;">TECH STACKS</h2>
+      <p data-template-id="tech-intro" class="canva-text section-intro" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 16px;">A battle-tested loadout for expressive interfaces, resilient products, rapid prototypes, and polished digital worlds.</p>
+      <div data-template-id="stack-field" class="canva-panel stack-field" id="stack-field" style="background: rgb(10, 10, 18);">
+       <div class="stack-scan" aria-hidden="true"></div>
+       <div class="stack-core" aria-hidden="true"></div><span class="stack-corner corner-tl" aria-hidden="true"></span> <span class="stack-corner corner-tr" aria-hidden="true"></span> <span class="stack-corner corner-bl" aria-hidden="true"></span> <span class="stack-corner corner-br" aria-hidden="true"></span> <span data-template-id="field-status" class="canva-tag field-status" style="background: rgb(34, 197, 94); color: rgb(5, 5, 7); font-weight: 800; font-style: normal; font-size: 11px;">09 MODULES DETECTED</span>
+       <div class="tech-node tech-react size-lg" data-depth="1.25">
+        <button type="button" class="tech-float" aria-label="React technology"> <span class="tech-mark" aria-hidden="true">⚛</span> <span data-template-id="tech-react-name" class="canva-text tech-name" style="color: rgb(224, 242, 254); font-weight: 800; font-style: normal; font-size: 16px;">REACT</span> </button>
+       </div>
+       <div class="tech-node tech-ts size-sm" data-depth=".65">
+        <button type="button" class="tech-float" aria-label="TypeScript technology"> <span class="tech-mark" aria-hidden="true">TS</span> <span data-template-id="tech-ts-name" class="canva-text tech-name" style="color: rgb(219, 234, 254); font-weight: 800; font-style: normal; font-size: 16px;">TYPESCRIPT</span> </button>
+       </div>
+       <div class="tech-node tech-js" data-depth="1.1">
+        <button type="button" class="tech-float" aria-label="JavaScript technology"> <span class="tech-mark" aria-hidden="true">JS</span> <span data-template-id="tech-js-name" class="canva-text tech-name" style="color: rgb(254, 249, 195); font-weight: 800; font-style: normal; font-size: 16px;">JAVASCRIPT</span> </button>
+       </div>
+       <div class="tech-node tech-vue size-sm" data-depth=".8">
+        <button type="button" class="tech-float" aria-label="Vue technology"> <span class="tech-mark" aria-hidden="true">V</span> <span data-template-id="tech-vue-name" class="canva-text tech-name" style="color: rgb(220, 252, 231); font-weight: 800; font-style: normal; font-size: 16px;">VUE</span> </button>
+       </div>
+       <div class="tech-node tech-git size-sm" data-depth="1.35">
+        <button type="button" class="tech-float" aria-label="Git technology"> <span class="tech-mark" aria-hidden="true">⑂</span> <span data-template-id="tech-git-name" class="canva-text tech-name" style="color: rgb(255, 237, 213); font-weight: 800; font-style: normal; font-size: 16px;">GIT</span> </button>
+       </div>
+       <div class="tech-node tech-figma size-lg" data-depth="1.15">
+        <button type="button" class="tech-float" aria-label="Figma technology"> <span class="tech-mark" aria-hidden="true">◉</span> <span data-template-id="tech-figma-name" class="canva-text tech-name" style="color: rgb(255, 228, 230); font-weight: 800; font-style: normal; font-size: 16px;">FIGMA</span> </button>
+       </div>
+       <div class="tech-node tech-tailwind" data-depth=".55">
+        <button type="button" class="tech-float" aria-label="Tailwind CSS technology"> <span class="tech-mark" aria-hidden="true">≈</span> <span data-template-id="tech-tailwind-name" class="canva-text tech-name" style="color: rgb(207, 250, 254); font-weight: 800; font-style: normal; font-size: 16px;">TAILWIND CSS</span> </button>
+       </div>
+       <div class="tech-node tech-nodejs size-lg" data-depth="1.2">
+        <button type="button" class="tech-float" aria-label="Node.js technology"> <span class="tech-mark" aria-hidden="true">⬡</span> <span data-template-id="tech-node-name" class="canva-text tech-name" style="color: rgb(236, 252, 203); font-weight: 800; font-style: normal; font-size: 16px;">NODE.JS</span> </button>
+       </div>
+       <div class="tech-node tech-svelte size-sm" data-depth=".75">
+        <button type="button" class="tech-float" aria-label="Svelte technology"> <span class="tech-mark" aria-hidden="true">S</span> <span data-template-id="tech-svelte-name" class="canva-text tech-name" style="color: rgb(255, 237, 213); font-weight: 800; font-style: normal; font-size: 16px;">SVELTE</span> </button>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="contact" data-template-id="contact-section" class="canva-section section-block" aria-labelledby="contact-heading" style="background: rgb(15, 15, 18);">
+     <div class="content-width">
+      <p data-template-id="contact-kicker" class="canva-tag section-kicker" style="background: rgb(26, 26, 36); color: rgb(34, 197, 94); font-weight: 800; font-style: normal; font-size: 12px;">NEW MISSION</p>
+      <h2 id="contact-heading" data-template-id="contact-heading" class="canva-text section-heading" style="color: rgb(248, 250, 252); font-weight: 800; font-style: normal; font-size: 43px;">QUEST LOG</h2>
+      <p data-template-id="contact-intro" class="canva-text section-intro" style="color: rgb(185, 187, 200); font-weight: 400; font-style: normal; font-size: 16px;">Have a boss-level problem, ambitious product, or strange creative challenge? Add it to KikiProjecto's quest log.</p>
+      <div data-template-id="terminal-window" class="canva-panel terminal-window" style="background: rgb(17, 17, 24);">
+       <div data-template-id="terminal-titlebar" class="canva-header terminal-titlebar" style="background: rgb(168, 85, 247);">
+        <strong data-template-id="terminal-title" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 18px;">SEND REQUEST // JOB OFFER</strong>
+        <div class="terminal-lights" aria-hidden="true">
+         <span class="terminal-light bg-red-500"></span> <span class="terminal-light bg-yellow-400"></span> <span class="terminal-light bg-green-500"></span>
+        </div>
+       </div>
+       <form id="quest-form" class="terminal-body" novalidate="">
+        <div class="form-grid">
+         <div class="field-group">
+          <label data-template-id="name-label" class="canva-text command-label" for="quest-name" style="color: rgb(209, 213, 219); font-weight: 700; font-style: normal; font-size: 16px;">NAME</label> <input id="quest-name" data-template-id="name-input" class="canva-input terminal-input" type="text" autocomplete="name" required="" placeholder="Enter player name..." style="background: rgb(10, 10, 15); color: rgb(229, 231, 235); font-weight: 400; font-style: normal; font-size: 16px;">
+         </div>
+         <div class="field-group">
+          <label data-template-id="email-label" class="canva-text command-label" for="quest-email" style="color: rgb(209, 213, 219); font-weight: 700; font-style: normal; font-size: 16px;">EMAIL</label> <input id="quest-email" data-template-id="email-input" class="canva-input terminal-input" type="email" autocomplete="email" required="" placeholder="player@server.dev" style="background: rgb(10, 10, 15); color: rgb(229, 231, 235); font-weight: 400; font-style: normal; font-size: 16px;">
+         </div>
+         <div class="field-group full">
+          <label data-template-id="message-label" class="canva-text command-label" for="quest-message" style="color: rgb(209, 213, 219); font-weight: 700; font-style: normal; font-size: 16px;">MESSAGE</label> <textarea id="quest-message" data-template-id="message-input" class="canva-input terminal-input" required="" style="background: rgb(10, 10, 15); color: rgb(229, 231, 235); font-weight: 400; font-style: normal; font-size: 16px;">Describe the quest objective...</textarea>
+         </div>
+        </div>
+        <div class="form-bottom">
+         <div aria-live="polite">
+          <p id="form-error" data-template-id="form-error" class="canva-text form-message" style="color: rgb(251, 113, 133); font-weight: 700; font-style: normal; font-size: 13px;">ERROR: COMPLETE ALL FIELDS WITH A VALID EMAIL.</p>
+          <p id="form-success" data-template-id="form-success" class="canva-text form-message" style="color: rgb(34, 197, 94); font-weight: 700; font-style: normal; font-size: 13px;">QUEST ACCEPTED! YOUR REQUEST IS READY FOR REVIEW.</p>
+         </div><button data-template-id="submit-quest-button" class="canva-button arcade-btn" type="submit" style="background: rgb(34, 197, 94); color: rgb(5, 5, 7); font-weight: 800; font-style: normal; font-size: 16px;">[ SUBMIT QUEST ]</button>
+        </div>
+       </form>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer data-template-id="site-footer" class="canva-footer site-footer" style="background: rgb(26, 26, 36);">
+    <div class="footer-inner">
+     <p data-template-id="footer-copy" class="canva-text" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 12px;">© 2026 KIKIPROJECTO // ALL PIXELS RESERVED</p>
+     <p data-template-id="footer-status" class="canva-text" style="color: rgb(34, 197, 94); font-weight: 700; font-style: normal; font-size: 12px;">● SERVER STATUS: ONLINE</p>
+    </div>
+   </footer>
+  </div>
+  <script src="/_sdk/c3c8758f0a2727e0.editing_sdk.js" integrity="sha512-dyaCX4172SqnJJDw8FNGinvlT71y2EFM1ID83T2DJ7G455DOCPKL4zf8kbl1l0WewivrfD9Ggsxm/8sCD8GAJA=="></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+
+      const field = document.getElementById("stack-field");
+      const nodes = [...field.querySelectorAll(".tech-node")];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!reducedMotion) {
+        field.addEventListener("pointermove", (event) => {
+          const bounds = field.getBoundingClientRect();
+          const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+          nodes.forEach((node) => {
+            const depth = Number(node.dataset.depth || 1);
+            node.style.setProperty("--x", `${horizontal * depth * 15}px`);
+            node.style.setProperty("--y", `${vertical * depth * 11}px`);
+          });
+        });
+
+        field.addEventListener("pointerleave", () => {
+          nodes.forEach((node) => {
+            node.style.setProperty("--x", "0px");
+            node.style.setProperty("--y", "0px");
+          });
+        });
+      }
+
+      const form = document.getElementById("quest-form");
+      const errorMessage = document.getElementById("form-error");
+      const successMessage = document.getElementById("form-success");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        errorMessage.classList.remove("show");
+        successMessage.classList.remove("show");
+
+        const name = document.getElementById("quest-name");
+        const email = document.getElementById("quest-email");
+        const message = document.getElementById("quest-message");
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+
+        if (!name.value.trim() || !message.value.trim() || !emailValid) {
+          errorMessage.classList.add("show");
+          const firstInvalid = !name.value.trim() ? name : (!emailValid ? email : message);
+          firstInvalid.focus();
+          return;
+        }
+
+        successMessage.classList.add("show");
+        form.reset();
+      });
+    });
+  </script>
+ 
+</body></html>
