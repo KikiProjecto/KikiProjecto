@@ -1,1 +1,1 @@
-<div align="center"><img src="/img/audreyNoBg1.gif" alt="profile banner" width="100%"/></div>
+<div align="center"><img src="/img/intro.gif" alt="intro" width="100%"/></div>
